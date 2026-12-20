@@ -1,0 +1,18 @@
+[project]
+name = "rag-assignment"
+version = "0.1.0"
+description = "Document-grounded RAG assistant over the Week 6 lecture slides (university assignment)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pypdf==7.2.0",
+    "rank-bm25==0.2.2",
+    "scikit-learn==1.9.1",
+    "numpy==2.4.6",
+    "pytest==9.2.0",
+]
+
+[tool.pytest.ini_options]
+# Lets the tests in tests/ do "import rag" from the project root.
+pythonpath = ["."]
+testpaths = ["tests"]
