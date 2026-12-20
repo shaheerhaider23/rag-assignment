@@ -175,21 +175,20 @@ rank 5, q06 to rank 2). Smaller chunks spread each slide's vocabulary over more 
 the TF-IDF/LSA vectors and BM25 term statistics. In particular, the page that *quotes* the q03 question in a
 code listing now wins even more clearly. **Not kept.** rag.py was restored before Experiment 2.
 
-## B.4 Experiment 2: MIN_COVERAGE (min_coverage) 0.5 → 0.8
+## B.4 Experiment 2: LSA_DIMENSIONS 64 → 32
 
 ```text
-Config: CHUNK_WORDS=150 OVERLAP=20 LSA_DIMENSIONS=64 MIN_COVERAGE=0.8 chunks=113
-{'mode': 'bm25', 'recall@5': 1.0, 'mrr': 0.907, 'abstained_correctly': '4/4', 'answered_when_answerable': '6/14'}
-{'mode': 'vector', 'recall@5': 1.0, 'mrr': 1.0, 'abstained_correctly': '4/4', 'answered_when_answerable': '5/14'}
-{'mode': 'hybrid', 'recall@5': 1.0, 'mrr': 0.929, 'abstained_correctly': '4/4', 'answered_when_answerable': '6/14'}
+Config: CHUNK_WORDS=150 OVERLAP=20 LSA_DIMENSIONS=32 MIN_COVERAGE=0.5 chunks=113
+{'mode': 'bm25', 'recall@5': 1.0, 'mrr': 0.907, 'abstained_correctly': '3/4', 'answered_when_answerable': '14/14'}
+{'mode': 'vector', 'recall@5': 1.0, 'mrr': 0.964, 'abstained_correctly': '3/4', 'answered_when_answerable': '12/14'}
+{'mode': 'hybrid', 'recall@5': 1.0, 'mrr': 0.929, 'abstained_correctly': '2/4', 'answered_when_answerable': '13/14'}
 ```
 
-Recall@5 and MRR cannot change, because the threshold acts after retrieval. Abstention on unanswerable
-questions improved from 3/4 to **4/4** (q18 is now refused). On the starter's three metrics this looks
-like a free win. It is not. When I counted answerable questions that were *also* refused, hybrid answered
-only **6 of 14** (q01, q02, q04, q06, q08, q14, q15, q16 were wrongly refused). That is why I added
-`answered_when_answerable` to `eval.py`. **Not kept:** fixing one false answer cost eight false refusals.
-rag.py was restored to 0.5.
+Fewer LSA dimensions did not improve the result. BM25 was unchanged, while vector MRR fell from 1.000 to
+0.964 and two answerable questions were no longer answered under vector retrieval. Hybrid kept the same
+MRR but correctly abstained for only 2 of 4 unanswerable questions, down from 3 of 4 at 64 dimensions.
+The 32-dimensional space retained Recall@5 but was less precise and less reliable for abstention.
+**Not kept.** The original 64 dimensions are restored in the final project.
 
 ## B.5 Results table
 
@@ -199,7 +198,7 @@ rag.py was restored to 0.5.
 | Vector only (LSA) | 1.000 | 1.000 | 3/4 | 14/14 | Not default | Best on this set: every answer page at rank 1. |
 | Hybrid (BM25 + vector, RRF) | 1.000 | 0.929 | 3/4 | 14/14 | **Yes (default)** | Beats BM25. Kept over vector because BM25 protects exact strings such as E-4021, and the 0.071 gap is just two questions at rank 2 on a 14-question set. The slides say a gap this small is too small to call. |
 | Change 1: CHUNK_WORDS 150 → 80 | 1.000 (BM25 0.929) | 0.907 (BM25 0.893) | 3/4 | 14/14 | No | Worse in every mode; BM25 lost q03 from the top 5. |
-| Change 2: min_coverage 0.5 → 0.8 | 1.000 | 0.929 | 4/4 | 6/14 | No | Fixes q18 but wrongly refuses 8 of 14 answerable questions. |
+| Change 2: LSA dimensions 64 → 32 | 1.000 | 0.929 | 2/4 (hybrid) | 13/14 (hybrid) | No | Vector MRR fell to 0.964 and hybrid abstention fell to 2/4. |
 
 Rows for changes 1 and 2 show hybrid numbers (BM25 in brackets where it differs). Full output for every
 mode is in [outputs/evaluation_runs.md](outputs/evaluation_runs.md).
@@ -290,8 +289,8 @@ restored. `git diff` showed rag.py identical to the committed version:
 
 ```text
 $ python -m pytest -q
-.........................................                                [100%]
-41 passed in 0.11s
+..........................................                               [100%]
+42 passed in 0.09s
 ```
 
 Full failure output: [outputs/part_c_runs.md](outputs/part_c_runs.md).
@@ -387,8 +386,8 @@ capitalisation or spacing hit the same entry.
 
 # AI Assistance Disclosure
 
-This project was produced with **Claude Code (Anthropic's Claude Opus 5.5)** acting on a detailed
-instruction file (`Claude.md`) that I wrote. The AI assistant:
+This project was produced with an **AI coding assistant using GitHub Copilot SDK in VS Code** acting on a
+detailed instruction file (`Claude.md`) that I wrote. The AI assistant:
 
 - read the assignment brief and the five lecture PDFs and implemented `rag.py`, `eval.py`, `triage.py`,
   the tests, the GitHub Actions workflows and the documentation, starting from the brief's starter code;

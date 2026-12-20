@@ -34,17 +34,16 @@ answerable (coverage 0.67 on day4 p.8).
 214 chunks instead of 113. Smaller chunks thin out each slide's vocabulary, so both the TF-IDF/LSA vectors
 and BM25 lose signal. **Rejected.**
 
-## Experiment 2: MIN_COVERAGE 0.5 → 0.8
+## Experiment 2: LSA_DIMENSIONS 64 → 32
 
 | Mode | Recall@5 | MRR | Abstained | Answered | vs baseline |
 |---|---|---|---|---|---|
-| BM25 | 1.000 | 0.907 | **4/4** | **6/14** | abstention fixed, 8 answerable refused |
-| Vector | 1.000 | 1.000 | **4/4** | **5/14** | abstention fixed, 9 answerable refused |
-| Hybrid | 1.000 | 0.929 | **4/4** | **6/14** | abstention fixed, 8 answerable refused |
+| BM25 | 1.000 | 0.907 | 3/4 | 14/14 | unchanged |
+| Vector | 1.000 | 0.964 | 3/4 | 12/14 | MRR and answered count worse |
+| Hybrid | 1.000 | 0.929 | 2/4 | 13/14 | abstention worse |
 
-Retrieval metrics cannot move because the threshold acts after retrieval. The starter metrics alone make
-this look like a pure win (3/4 → 4/4). Counting refused answerable questions shows the real cost.
-**Rejected.**
+Fewer dimensions retained Recall@5, but vector MRR dropped and hybrid produced weaker abstention.
+**Rejected.** The original 64 dimensions were restored.
 
 ## Observations
 

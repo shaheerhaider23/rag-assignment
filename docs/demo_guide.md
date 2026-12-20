@@ -44,7 +44,7 @@ python -m pytest -q
 
 | Question | Answer |
 |---|---|
-| Which change moved your numbers most, and which did not help? | min_coverage 0.8 moved most: abstention 3/4 → 4/4 but only 6/14 answerable questions answered, so not kept. CHUNK_WORDS 80 made every mode slightly worse (hybrid MRR 0.929 → 0.907; BM25 lost q03 from the top 5). |
+| Which change moved your numbers most, and which did not help? | CHUNK_WORDS 80 made hybrid MRR fall from 0.929 to 0.907 and BM25 recall from 1.000 to 0.929. Reducing LSA dimensions to 32 cut vector MRR to 0.964 and hybrid abstention to 2/4. Both experiments were rejected. |
 | What happens if a student asks about a staff-only file? | day5 chunks are removed before ranking, so retrieval only sees day1–4; coverage is low, so it abstains. Tests `test_student_cannot_retrieve_staff_file` and `test_student_gets_abstention_for_staff_only_answer`. |
 | Show one question where the correct page was not ranked first. | `python triage.py bm25`: q03 rank 5 (hybrid rank 2), beaten by day3 p.11, which quotes the question in a code listing. |
 | For what kind of question is this the wrong tool? | Aggregations over structured data (use SQL) and live data (call an API); also corpus-wide summaries. |

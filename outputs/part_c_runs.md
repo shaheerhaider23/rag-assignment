@@ -3,8 +3,8 @@
 ## 1. Normal run
 ```text
 $ python -m pytest -q
-.........................................                                [100%]
-41 passed in 0.11s
+..........................................                               [100%]
+42 passed in 0.09s
 ```
 
 ## 2. Deliberately broken permission filter
@@ -173,8 +173,8 @@ FAILED tests/test_retrieval.py::test_every_mode_respects_permissions[hybrid]
 ## 3. Filter restored (rag.py identical to the committed version)
 ```text
 $ python -m pytest -q
-.........................................                                [100%]
-41 passed in 0.11s
+..........................................                               [100%]
+42 passed in 0.09s
 ```
 
 ## 4. Triage (python triage.py [mode])
