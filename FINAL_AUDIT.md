@@ -137,6 +137,9 @@ The permission suite passed separately:
 5 passed
 ```
 
+The rebuilt, extracted PDF-free submission archive ran its tests with 15 passed
+and 2 real-document tests skipped, as expected without PDFs in the archive.
+
 ## H. GitHub Actions
 
 - `ci.yml` has valid push, pull-request, and manual triggers.
@@ -167,11 +170,11 @@ The permission suite passed separately:
 
 ## K. Remaining work
 
-- Commit the newly restored source, tests, workflows, and documentation.
-- Push only after the user confirms publication.
-- Trigger GitHub Actions manually after the push.
-- Optionally verify workflows through GitHub's YAML runner.
+- The corrected ZIP is local and has not been pushed.
+- GitHub Actions hosted runs have not yet been triggered or verified.
+- The TA must provide the private PDFs or the user must place them in `data/`
+  to run full document evaluation after extraction.
 
 ## L. Final decision
 
-READY FOR GITHUB
+READY AFTER MINOR FIXES
