@@ -1,23 +1,15 @@
 # Name: Syed Shaheer Haider   Roll no: TRN-2026-000343   Date: 2026-12-20
-import json
-import rag
+"""Compatibility entry point for python triage.py."""
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+SCRIPTS_FOLDER = PROJECT_ROOT / "scripts"
+if str(SCRIPTS_FOLDER) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_FOLDER))
+
+import triage  # noqa: E402
 
 
-GOLDEN = json.load(open("golden.json", encoding="utf-8"))
-
-for record in GOLDEN:
-    if not record["pages"]:
-        continue
-    wanted_pages = {tuple(page) for page in record["pages"]}
-    hits = rag.search(record["question"], record["scope"], "hybrid", 5)
-    found_pages = [
-        (rag.CHUNKS[index]["source"], rag.CHUNKS[index]["page"])
-        for index in hits
-    ]
-    rank = None
-    for current_rank, page in enumerate(found_pages, start=1):
-        if page in wanted_pages:
-            rank = current_rank
-            break
-    rank_text = rank if rank is not None else "NOT in top 5"
-    print(record["id"], "rank", rank_text, "|", record["question"][:60])
+if __name__ == "__main__":
+    triage.main()
